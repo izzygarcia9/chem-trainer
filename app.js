@@ -198,6 +198,8 @@ function renderAllSteps() {
             }
 
             const showHint = (state.level === "beginner" || state.level === "intermediate");
+            // Build hint content: show the math setup + hint text
+            const hintContent = [step.math, step.hint].filter(Boolean).join("<br>");
 
             card.innerHTML = `
                 <div class="step-header">
@@ -205,13 +207,12 @@ function renderAllSteps() {
                     <h4>${step.title}</h4>
                 </div>
                 <div class="step-instruction">${step.instruction}</div>
-                ${step.math ? `<div class="step-math">${step.math}</div>` : ""}
                 ${inputHTML}
                 <div class="step-feedback" id="feedback-${pi}-${si}">
                     ${isCompleted ? '<span class="correct">✓ Correct!</span>' : ""}
                 </div>
-                ${showHint && !isCompleted ? `<button class="hint-btn" onclick="showHint(${pi},${si})">💡 Show hint</button>` : ""}
-                <div id="hint-${pi}-${si}"></div>
+                ${showHint && !isCompleted && hintContent ? `<button class="hint-btn" onclick="showHint(${pi},${si})">💡 Need a hint?</button>` : ""}
+                <div id="hint-${pi}-${si}">${isCompleted && step.math ? `<div class="step-math">${step.math}</div>` : ""}</div>
             `;
 
             container.appendChild(card);
@@ -328,8 +329,15 @@ function advanceStep(pi, si) {
 function showHint(pi, si) {
     const step = state.currentProblem.parts[pi].steps[si];
     const hintEl = document.getElementById(`hint-${pi}-${si}`);
-    if (hintEl && step.hint) {
-        hintEl.innerHTML = `<div class="hint-text">💡 ${step.hint}</div>`;
+    if (hintEl) {
+        let html = "";
+        if (step.math) {
+            html += `<div class="step-math">${step.math}</div>`;
+        }
+        if (step.hint) {
+            html += `<div class="hint-text">💡 ${step.hint}</div>`;
+        }
+        hintEl.innerHTML = html;
     }
     // Remove the hint button
     const card = document.getElementById(`step-${pi}-${si}`);
