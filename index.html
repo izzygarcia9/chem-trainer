@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemStep — Limiting Reactant & Percent Yield Trainer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>⚗️ ChemStep</h1>
+            <p class="subtitle">Limiting Reactant & Percent Yield — Step-by-Step Trainer</p>
+        </div>
+        <div class="stats-bar">
+            <span id="stat-streak" title="Current streak">🔥 0</span>
+            <span id="stat-solved" title="Problems solved">✅ 0</span>
+            <span id="stat-level" title="Current level">📊 Beginner</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- Landing / Level Select -->
+        <section id="screen-home" class="screen active">
+            <div class="card welcome-card">
+                <h2>Learn Limiting Reactants Step by Step</h2>
+                <p>Master the 5-step strategy for solving limiting reactant and percent yield problems. Work through guided examples, then practice with generated problems until it becomes second nature.</p>
+                <div class="vocab-toggle">
+                    <button class="btn btn-outline" onclick="toggleVocab()">📖 Review Key Vocabulary</button>
+                </div>
+                <div id="vocab-panel" class="vocab-panel hidden">
+                    <table class="vocab-table">
+                        <tr><td><strong>Limiting Reactant</strong></td><td>The reactant that gets completely used up first. The reaction STOPS when it runs out. All calculations are based on this reactant.</td></tr>
+                        <tr><td><strong>Excess Reactant</strong></td><td>The reactant with some left over after the reaction ends.</td></tr>
+                        <tr><td><strong>Mole Ratio</strong></td><td>The ratio between two substances from the COEFFICIENTS in the balanced equation.</td></tr>
+                        <tr><td><strong>Theoretical Yield</strong></td><td>The maximum amount of product you COULD make, calculated from the limiting reactant.</td></tr>
+                        <tr><td><strong>Percent Yield</strong></td><td>Actual Yield ÷ Theoretical Yield × 100%</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="strategy-card card">
+                <h3>The 5-Step Strategy</h3>
+                <ol class="strategy-list">
+                    <li><span class="step-num">1</span> Write down what you are GIVEN — moles or grams of each reactant.</li>
+                    <li><span class="step-num">2</span> If given GRAMS, convert to MOLES first: moles = grams ÷ molar mass</li>
+                    <li><span class="step-num">3</span> For EACH reactant, calculate moles of product it could make (use mole ratios). The SMALLER answer → Limiting Reactant.</li>
+                    <li><span class="step-num">4</span> Use ONLY the limiting reactant to calculate theoretical yield. Convert to grams if needed.</li>
+                    <li><span class="step-num">5</span> If percent yield given: Actual = (% ÷ 100) × Theoretical</li>
+                </ol>
+            </div>
+
+            <div class="level-grid">
+                <div class="level-card card" onclick="startLevel('beginner')">
+                    <div class="level-icon">🟢</div>
+                    <h3>Beginner</h3>
+                    <p>Guided walkthrough of seed problems. Moles given, step-by-step hints.</p>
+                    <div class="level-progress" id="prog-beginner">
+                        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                        <span>0 / 4 completed</span>
+                    </div>
+                </div>
+                <div class="level-card card" id="level-intermediate" onclick="startLevel('intermediate')">
+                    <div class="level-icon">🟡</div>
+                    <h3>Intermediate</h3>
+                    <p>Generated problems with grams→moles conversion. Less hand-holding.</p>
+                    <div class="level-progress" id="prog-intermediate">
+                        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                        <span>0 / 10 completed</span>
+                    </div>
+                </div>
+                <div class="level-card card" id="level-expert" onclick="startLevel('expert')">
+                    <div class="level-icon">🔴</div>
+                    <h3>Expert</h3>
+                    <p>Random problems, no hints, timed. Prove you've mastered it.</p>
+                    <div class="level-progress" id="prog-expert">
+                        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+                        <span>0 / 20 completed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problem Solving Screen -->
+        <section id="screen-problem" class="screen">
+            <div class="problem-header">
+                <button class="btn btn-small btn-outline" onclick="goHome()">← Back</button>
+                <span id="problem-label" class="problem-label">P1</span>
+                <span id="problem-level-badge" class="level-badge">Beginner</span>
+            </div>
+
+            <div class="card problem-card">
+                <h2 id="problem-title"></h2>
+                <div class="equation-box" id="problem-equation"></div>
+                <div class="given-box" id="problem-given"></div>
+            </div>
+
+            <!-- Steps container — filled dynamically -->
+            <div id="steps-container"></div>
+
+            <div id="problem-complete" class="card problem-complete hidden">
+                <h2>🎉 Problem Complete!</h2>
+                <div id="complete-summary"></div>
+                <div class="complete-actions">
+                    <button class="btn btn-primary" onclick="nextProblem()">Next Problem →</button>
+                    <button class="btn btn-outline" onclick="goHome()">Back to Menu</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <button class="btn btn-small btn-outline" onclick="if(confirm('Reset all progress?')){localStorage.removeItem('chemstep_state');location.reload();}">🔄 Reset Progress</button>
+    </footer>
+
+    <script src="problems.js"></script>
+    <script src="generator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
